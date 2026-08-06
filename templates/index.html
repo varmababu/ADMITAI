@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admit AI with Blockchain - AI-Powered Admission Revolution</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="icon" href="/static/graduation-cap.svg" type="image/svg+xml">
+  <style>
+    .spark-bg {
+      background: linear-gradient(135deg, #1e3a8a, #4c1d95, #6b21a8);
+      background-size: 200% 200%;
+      animation: gradientShift 10s ease infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 100% 100%; }
+      100% { background-position: 0% 0%; }
+    }
+    .spark-button {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .spark-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(107, 33, 168, 0.5);
+    }
+    .spark-progress {
+      transition: width 0.5s ease;
+    }
+    .form-container {
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .academic-container {
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 2rem;
+    }
+    .replace-button {
+      background-color: #f59e0b;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: all 0.3s ease;
+      margin-left: 8px;
+    }
+    .replace-button:hover {
+      background-color: #d97706;
+      transform: scale(1.02);
+    }
+    .document-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .status-indicator {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-top: 8px;
+    }
+    .status-pending {
+      background-color: #fef3c7;
+      color: #d97706;
+    }
+    .status-validating {
+      background-color: #dbeafe;
+      color: #2563eb;
+    }
+    .status-success {
+      background-color: #d1fae5;
+      color: #059669;
+    }
+    .status-error {
+      background-color: #fee2e2;
+      color: #dc2626;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+  <div id="current-date-time" class="text-center p-2 bg-gray-800"></div>
+
+  <!-- Header -->
+  <header class="spark-bg text-white p-4 shadow-lg">
+    <div class="container mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <img src="/static/graduation-cap.svg" alt="Admit AI Logo" class="h-10 w-10 animate__animated animate__pulse animate__infinite animate__slower">
+        <h1 class="text-2xl font-bold">Admit AI with Blockchain</h1>
+      </div>
+      <nav class="space-x-6 hidden md:block">
+        <a href="#home" class="nav-link hover:text-indigo-300 transition-colors">Home</a>
+        <a href="#about" class="nav-link hover:text-indigo-300 transition-colors">About</a>
+        <div class="relative inline-block">
+          <button class="hover:text-indigo-300 focus:outline-none transition-colors">Quick Links ▼</button>
+          <div class="absolute hidden bg-gray-800 text-white p-2 rounded-lg shadow-lg">
+            <a href="/admin" class="block hover:bg-purple-700 p-2 rounded">Admin Panel</a>
+            <a href="http://127.0.0.1:5000" id="mybuddy" class="block hover:bg-purple-700 p-2 rounded" target="_blank">MyBuddy</a>
+            <a href="#contact" class="block hover:bg-purple-700 p-2 rounded">Contact</a>
+          </div>
+        </div>
+      </nav>
+      <div class="md:hidden">
+        <button id="menu-toggle" class="focus:outline-none">
+          <svg class="h-8 w-8" fill="none" stroke="white" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden bg-gray-800 p-4 absolute w-full top-16 left-0">
+      <a href="#home" class="block py-2 hover:bg-purple-700 rounded">Home</a>
+      <a href="#about" class="block py-2 hover:bg-purple-700 rounded">About</a>
+      <a href="/admin" class="block py-2 hover:bg-purple-700 rounded">Admin Panel</a>
+      <a href="http://127.0.0.1:5000" id="mybuddy-mobile" class="block py-2 hover:bg-purple-700 rounded" target="_blank">MyBuddy</a>
+      <a href="#contact" class="block py-2 hover:bg-purple-700 rounded">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto p-6 mt-6 mb-12">
+    <!-- Section: Student Authentication -->
+    <section id="section-auth" class="section active form-container bg-gray-800 p-6 rounded-lg shadow-lg">
+      <h2 class="text-xl font-semibold mb-4">🔒 Student Authentication</h2>
+      <form id="auth-form" class="space-y-6">
+        <div>
+          <label for="auth-phone" class="block text-sm font-medium">Phone Number *</label>
+          <input type="tel" id="auth-phone" class="mt-2 p-3 w-full bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="+91XXXXXXXXXX" required>
+        </div>
+        <div>
+          <label for="auth-hall-ticket" class="block text-sm font-medium">EAMCET Hall Ticket Number *</label>
+          <input type="text" id="auth-hall-ticket" class="mt-2 p-3 w-full bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="EAMCET123456" required>
+        </div>
+        <button type="button" class="spark-button bg-indigo-500 text-white p-3 rounded-lg w-full hover:bg-indigo-600">Send OTP</button>
+        <div class="loading-spinner hidden">🔄 Sending...</div>
+        <div class="otp-group hidden space-y-6">
+          <div>
+            <label for="auth-otp" class="block text-sm font-medium">Enter OTP *</label>
+            <input type="text" id="auth-otp" class="mt-2 p-3 w-full bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="123456" required>
+            <p class="text-sm text-gray-400 mt-1">A 6-digit OTP has been sent to your phone number.</p>
+          </div>
+          <div class="auth-buttons flex space-x-4">
+            <button type="button" class="button verify-otp spark-button bg-purple-600 text-white p-3 rounded-lg flex-1 hover:bg-purple-700">Verify OTP</button>
+            <button type="button" class="button resend-otp spark-button bg-gray-600 text-white p-3 rounded-lg flex-1 hover:bg-gray-700" disabled>Resend OTP</button>
+            <span id="resend-timer-count" class="text-sm text-gray-400 mt-3">30</span>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Section: Personal Information -->
+    <section id="section1" class="section hidden form-container bg-gray-800 p-6 rounded-lg shadow-lg">
+      <h2 class="text-xl font-semibold mb-4">📋 Personal Information</h2>
+      <form id="personal-info-form" class="space-y-6">
+        <div>
+          <label for="full-name" class="block text-sm font-medium">Full Name *</label>
+          <input type="text" id="full-name" class="mt-2 p-3 w-full bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+        </div>
+        <div>
+          <label for="email" class="block text-sm font-medium">Email Address *</label>
+          <input type="email" id="email" class="mt-2 p-3 w-full bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+        </div>
+        <div>
+          <label for="course" class="block text-sm font-medium">Course Applied For *</label>
+          <select id="course" class="mt-2 p-3 w-full bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+            <option value="">Select your course</option>
+            <option value="B.Tech - Computer Science">B.Tech - Computer Science</option>
+            <option value="B.Tech - Electronics">B.Tech - Electronics</option>
+            <option value="B.Tech - Mechanical">B.Tech - Mechanical</option>
+            <option value="B.Tech - Civil">B.Tech - Civil</option>
+            <option value="M.Tech - Computer Science">M.Tech - Computer Science</option>
+            <option value="MBA">MBA</option>
+          </select>
+        </div>
+        <div class="flex space-x-4">
+          <button type="button" class="button previous spark-button bg-gray-600 text-white p-3 rounded-lg flex-1 hover:bg-gray-700" data-prev="section-auth">← Previous</button>
+          <button type="button" class="button next spark-button bg-indigo-500 text-white p-3 rounded-lg flex-1 hover:bg-indigo-600" data-next="section2">Next →</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Section: Academic Documents -->
+    <section id="section2" class="section hidden academic-container bg-gray-800 p-6 rounded-lg shadow-lg">
+      <h2 class="text-xl font-semibold mb-4">📚 Academic Documents</h2>
+      <p class="text-gray-400 mb-4">Upload your academic documents. Only original documents (photographed directly) are accepted. AI will validate each document automatically.</p>
+      <div class="mb-4">
+        <div class="w-full bg-gray-700 rounded-full h-2.5">
+          <div id="progress-fill" class="spark-progress bg-purple-600 h-2.5 rounded-full" style="width: 0%"></div>
+        </div>
+        <p id="progress-text" class="text-sm text-gray-400 mt-1">Progress: 0%</p>
+      </div>
+      <div id="document-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Document cards will be populated dynamically by JavaScript -->
+      </div>
+      <div id="validation-message" class="mt-4 text-red-400 hidden">
+        One or more documents are not original or are flagged as fraud/morphed. Please replace the flagged documents to proceed.
+      </div>
+      <div class="flex space-x-4 mt-4">
+        <button type="button" class="button previous spark-button bg-gray-600 text-white p-3 rounded-lg flex-1 hover:bg-gray-700" data-prev="section1">← Previous</button>
+        <button type="button" class="button next spark-button bg-indigo-500 text-white p-3 rounded-lg flex-1 hover:bg-indigo-600" data-next="section3" disabled>Next →</button>
+      </div>
+    </section>
+
+    <!-- Section: Review & Submit -->
+    <section id="section3" class="section hidden form-container bg-gray-800 p-6 rounded-lg shadow-lg">
+      <h2 class="text-xl font-semibold mb-4">✅ Review & Submit</h2>
+      <form id="application-form" class="space-y-6">
+        <div>
+          <h3 class="text-lg font-medium mb-2">📋 Personal Information Summary</h3>
+          <p><strong>Full Name:</strong> <span id="summary-name">-</span></p>
+          <p><strong>Course:</strong> <span id="summary-course">-</span></p>
+        </div>
+        <div>
+          <h3 class="text-lg font-medium mb-2">📚 Documents Uploaded</h3>
+          <div id="documents-summary" class="space-y-2"></div>
+        </div>
+        <p class="text-gray-400">🤖 AI is ready to process your documents upon submission</p>
+        <div class="flex items-center space-x-2">
+          <input type="checkbox" id="confirmation-checkbox" class="h-5 w-5 accent-indigo-500">
+          <label for="confirmation-checkbox" class="text-sm">I confirm that all information is accurate and documents are authentic. False information may lead to admission cancellation.</label>
+        </div>
+        <div class="flex space-x-4">
+          <button type="button" class="button previous spark-button bg-gray-600 text-white p-3 rounded-lg flex-1 hover:bg-gray-700" data-prev="section2">← Previous</button>
+          <button type="submit" class="spark-button bg-purple-600 text-white p-3 rounded-lg flex-1 hover:bg-purple-700">Submit</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white p-2 mt-0">
+    <div class="container mx-auto text-center">
+      <p class="text-sm text-gray-500">&copy; 2025 Admit AI with Blockchain. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Mobile Menu Toggle
+    document.getElementById('menu-toggle').addEventListener('click', () => {
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Quick Links Dropdown
+    const quickLinks = document.querySelectorAll('.relative button');
+    quickLinks.forEach(button => {
+      button.addEventListener('click', () => {
+        const menu = button.nextElementSibling;
+        menu.classList.toggle('hidden');
+      });
+    });
+  </script>
+  <script src="/static/scripts.js"></script>
+</body>
+</html>

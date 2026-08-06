@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Document Dataset Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 50%, #f3e8ff 100%);
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .progress-bar {
+            transition: width 0.3s ease-in-out;
+        }
+        .selected-card {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
+                Educational Document Dataset Generator
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Generate 18,000+ authentic educational documents across 9 categories for ML training
+            </p>
+            <div class="mt-4 inline-flex items-center gap-2 bg-green-100 text-green-800 px-4 py-2 rounded-full">
+                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                Free & Open Source - No API Keys Required
+            </div>
+        </div>
+
+        <!-- Progress Overview -->
+        <div class="mb-8">
+            <div class="card rounded-lg p-6">
+                <h3 class="text-lg font-semibold mb-4">Dataset Generation Progress</h3>
+                <p class="text-gray-600 mb-4">Track progress towards 18,000+ document target (2000 per type)</p>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium">Overall Progress</span>
+                        <span id="overall-completion" class="text-green-500 hidden">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div id="overall-progress" class="bg-blue-600 h-2 rounded-full progress-bar" style="width: 0%"></div>
+                    </div>
+                    <div class="text-xs text-gray-500">
+                        <span id="overall-count">0</span> / 18,000 documents (<span id="completed-types">0</span> / 9 types completed)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Left Panel - Controls -->
+            <div class="lg:col-span-1 space-y-6">
+                <!-- Document Type Selector -->
+                <div class="card rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-2 flex items-center gap-2">
+                        <i data-lucide="scroll-text" class="w-5 h-5"></i>
+                        Document Types
+                    </h3>
+                    <p class="text-gray-600 mb-4">Select the type of document to generate (2000 copies each)</p>
+                    
+                    <div class="space-y-3" id="document-types">
+                        <!-- Document types will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Board Selector -->
+                <div class="card rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-2">Select Board Type</h3>
+                    <p class="text-gray-600 mb-4">Choose the education board for certificate generation</p>
+                    
+                    <div class="space-y-3" id="board-types">
+                        <!-- Board types will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Generation Controls -->
+                <div class="card rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-2 flex items-center gap-2">
+                        <i data-lucide="settings" class="w-5 h-5"></i>
+                        Generation Controls
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Custom Count</label>
+                            <input type="number" id="custom-count" min="1" max="2000" value="10" 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <button id="download-single" class="w-full bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 flex items-center justify-center gap-2">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                Download Current Document
+                            </button>
+                            
+                            <button id="download-custom" class="w-full bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 flex items-center justify-center gap-2">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                Download Custom Dataset
+                            </button>
+                            
+                            <button id="download-complete" class="w-full bg-purple-600 text-white px-4 py-2 rounded-md hover:bg-purple-700 flex items-center justify-center gap-2">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                Download Complete Dataset (2000 images)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Generation Progress -->
+                <div id="generation-progress" class="card rounded-lg p-6 hidden">
+                    <h3 class="text-lg font-semibold mb-2 flex items-center gap-2">
+                        <i data-lucide="file-image" class="w-5 h-5"></i>
+                        Current Generation
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div id="current-progress" class="bg-blue-600 h-2 rounded-full progress-bar" style="width: 0%"></div>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            Generated: <span id="current-count">0</span> / <span id="total-count">0</span> documents
+                        </div>
+                        <div id="generation-status" class="text-sm text-blue-600">
+                            Preparing generation...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Preview -->
+            <div class="lg:col-span-2">
+                <div class="card rounded-lg p-6 h-full">
+                    <h3 class="text-lg font-semibold mb-2 flex items-center gap-2">
+                        <i data-lucide="file-image" class="w-5 h-5"></i>
+                        Document Preview - <span id="preview-board">SSC</span>
+                    </h3>
+                    <p class="text-gray-600 mb-4">
+                        Live preview of <span id="preview-document-type">class 10 ssc cbse icse</span> with randomized authentic data
+                    </p>
+                    
+                    <div class="bg-white rounded-lg border-2 border-gray-200 p-4">
+                        <canvas id="certificate-canvas" width="800" height="600" class="w-full border rounded"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="mt-12 grid md:grid-cols-3 gap-6">
+            <div class="card rounded-lg p-6 border-2 border-blue-200 bg-blue-50/50">
+                <h3 class="text-blue-700 font-semibold mb-2">Complete Document Types</h3>
+                <p class="text-blue-600">
+                    9 different document types including certificates, mark sheets, hall tickets, and official documents.
+                </p>
+            </div>
+
+            <div class="card rounded-lg p-6 border-2 border-green-200 bg-green-50/50">
+                <h3 class="text-green-700 font-semibold mb-2">Massive Dataset</h3>
+                <p class="text-green-600">
+                    18,000+ total documents (2000 per type) with unique names, numbers, grades, and formatting variations.
+                </p>
+            </div>
+
+            <div class="card rounded-lg p-6 border-2 border-purple-200 bg-purple-50/50">
+                <h3 class="text-purple-700 font-semibold mb-2">ML Training Ready</h3>
+                <p class="text-purple-600">
+                    Organized dataset structure perfect for training document classification and OCR models.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
