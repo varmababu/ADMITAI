@@ -1,0 +1,5 @@
+Tag Validation Accuracy: 97.64%
+CNN Test Accuracy: 70.79%
+Training Time: 182.63 seconds
+Number of Training Samples: 2317
+Number of Test Samples: 580
